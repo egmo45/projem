@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arşiv & Çalışmalar — Egemen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Frutiger Aero Gökyüzü, Su ve Çimen Gradyanı + Bokeh Işık Küreleri */
+        body {
+            background-color: #0077be;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 20%),
+                radial-gradient(circle at 88% 15%, rgba(163, 255, 214, 0.5) 0%, rgba(163, 255, 214, 0) 25%),
+                radial-gradient(circle at 75% 78%, rgba(125, 249, 255, 0.45) 0%, rgba(125, 249, 255, 0) 30%),
+                radial-gradient(circle at 20% 88%, rgba(132, 235, 92, 0.55) 0%, rgba(132, 235, 92, 0) 35%),
+                linear-gradient(165deg, #005bb5 0%, #0099e6 38%, #24d1e0 70%, #5cd65c 100%);
+            background-attachment: fixed;
+            color: #0b253a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Arka Plan Dekoratif Su Baloncukları */
+        .aero-bubbles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.55) 100%);
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.8), 0 4px 15px rgba(0, 80, 140, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .b1 { width: 110px; height: 110px; top: 7%; left: 4%; }
+        .b2 { width: 65px; height: 65px; top: 20%; right: 6%; }
+        .b3 { width: 140px; height: 140px; bottom: 8%; right: 3%; }
+        .b4 { width: 45px; height: 45px; bottom: 22%; left: 6%; }
+
+        /* Sade Cam Çerçeve (Aero Glass Frame) */
+        .aero-frame {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            border-radius: 22px;
+            box-shadow:
+                0 20px 50px rgba(0, 48, 96, 0.28),
+                inset 0 2px 3px rgba(255, 255, 255, 0.95);
+            padding: 14px;
+        }
+
+        /* İç Parlak Yüzey */
+        .aero-surface {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 249, 255, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: inset 0 1px 0 #ffffff;
+        }
+
+        /* Üst Başlık ve Gezinme Alanı */
+        .aero-header {
+            border-bottom: 1px solid rgba(120, 185, 230, 0.4);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .aero-title {
+            background: linear-gradient(180deg, #004c99 0%, #0088cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Parlak Jel Sekme Butonları */
+        .aero-nav-pills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .aero-pill {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0a3b64;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(110, 175, 225, 0.75);
+            background: linear-gradient(180deg, #ffffff 0%, #e3f3ff 50%, #c7e6ff 51%, #e6f5ff 100%);
+            box-shadow: 0 2px 5px rgba(0, 75, 135, 0.1), inset 0 1px 0 #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .aero-pill:hover, .aero-pill.active {
+            color: #ffffff;
+            border-color: #198754;
+            text-shadow: 0 1px 2px rgba(0, 65, 30, 0.65);
+            background: linear-gradient(180deg, #9ef089 0%, #38c948 50%, #1ea62e 51%, #5ce06b 100%);
+            box-shadow: 0 3px 10px rgba(30, 166, 46, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Frutiger Aero Jel Kartlar */
+        .aero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 247, 255, 0.86) 100%);
+            border: 1px solid rgba(145, 200, 240, 0.85);
+            border-radius: 16px;
+            box-shadow:
+                0 6px 16px rgba(0, 90, 160, 0.07),
+                inset 0 2px 0 #ffffff;
+            transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .aero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.08) 100%);
+            pointer-events: none;
+        }
+
+        .aero-card:hover {
+            transform: translateY(-4px);
+            border-color: #36a9e1;
+            background: linear-gradient(180deg, #ffffff 0%, #dcf2ff 52%, #c9ebff 100%);
+            box-shadow:
+                0 12px 24px rgba(0, 120, 215, 0.2),
+                0 0 0 2px rgba(115, 215, 255, 0.45),
+                inset 0 2px 0 #ffffff;
+        }
+
+        /* Parlak Su Damlası Rozet */
+        .aero-badge {
+            display: inline-block;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 1px rgba(0, 65, 120, 0.6);
+            padding: 3px 12px;
+            border-radius: 12px;
+            border: 1px solid #3c99dc;
+            background: linear-gradient(180deg, #7cd0ff 0%, #1e90e8 50%, #0d74c7 51%, #38a8ff 100%);
+            box-shadow: 0 2px 4px rgba(13, 116, 199, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        /* İkon Küresi */
+        .aero-icon-orb {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d4f1ff 55%, #8ed3fa 100%);
+            border: 1px solid #79c4f2;
+            box-shadow: 0 3px 6px rgba(0, 95, 170, 0.14), inset 0 1px 2px #ffffff;
+            font-size: 1.05rem;
+        }
+
+        .aero-card-title {
+            color: #06355c;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .aero-card-desc {
+            color: #36536b;
+            font-size: 0.88rem;
+            line-height: 1.52;
+        }
+
+        /* Jel Aksan Link Butonu */
+        .aero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #093b66;
+            padding: 6px 18px;
+            border-radius: 18px;
+            border: 1px solid #78b9e6;
+            background: linear-gradient(180deg, #ffffff 0%, #dcf0ff 50%, #bce0fc 51%, #def1ff 100%);
+            box-shadow: 0 2px 5px rgba(0, 85, 150, 0.12), inset 0 1px 0 #ffffff;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .aero-btn:hover,
+        .aero-card:hover .aero-btn {
+            color: #ffffff;
+            border-color: #0b78c9;
+            text-shadow: 0 1px 2px rgba(0, 55, 105, 0.65);
+            background: linear-gradient(180deg, #85d7ff 0%, #249df2 50%, #0c7cd1 51%, #47b5ff 100%);
+            box-shadow: 0 4px 10px rgba(12, 124, 209, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .aero-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Sade Alt Bilgi */
+        .aero-footer {
+            border-top: 1px solid rgba(120, 185, 230, 0.35);
+            margin-top: 2rem;
+            padding-top: 1rem;
+            font-size: 0.83rem;
+            color: #2c5577;
+        }
+
+        @media (max-width: 576px) {
+            .aero-surface {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Yüzen Su Baloncukları -->
+    <div class="aero-bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+    </div>
+
+    <div class="container py-4 py-md-5">
+        <!-- Sade Aero Cam Çerçeve -->
+        <div class="aero-frame">
+            <div class="aero-surface">
+
+                <!-- Başlık & Gezinme -->
+                <header class="aero-header">
+                    <div>
+                        <h1 class="aero-title">Uygulama ve Kod Kayıtları</h1>
+                        <p class="text-secondary small mb-0">Web Tasarımı Temelleri &mdash; Dönem boyunca inşa edilen arayüz çalışmaları (9 öğe)</p>
+                    </div>
+
+                    <nav class="aero-nav-pills">
+                        <a href="index.html" class="aero-pill"><i class="bi bi-house-door-fill me-1"></i>Ana Sayfa</a>
+                        <a href="#" class="aero-pill active"><i class="bi bi-droplet-fill me-1"></i>Kayıtlar & Ödevler</a>
+                    </nav>
+                </header>
+
+                <!-- Kartlar -->
+                <main>
+                    <div class="row g-3 g-md-4">
+
+                        <!-- Kayıt 01 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 01</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-filetype-html text-primary"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Saf HTML Yapısı</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Herhangi bir stil katmanı barındırmayan, doğrudan temel etiket hiyerarşisiyle kurgulanmış iskelet doküman.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <!-- Linki href içine yaz (örnek: kayit1.html) -->
+                                    <a href="htmletiketleri.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 02 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 02</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-filetype-css text-info"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">CSS Seçicileri & Kutu Modeli</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Sınıf, kimlik ve etiket hedefleme kuralları ile kenar boşlukları ve katman sınırlarını işleyen stil denemesi.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="cssveseciciler.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 03 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 03</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-folder-fill text-warning"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Çok Sayfalı Tematik Site</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Alt sayfalar arası bağlantı mimarisi, görsel galeri düzeni ve metin arşivinden oluşan bağımsız web projesi.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="kurt.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 04 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 04</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-window text-primary"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Tek Sayfa Portfolyo</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Kaydırma takipli gezinme çubuğu, yetkinlik göstergeleri ve iletişim arayüzü içeren tek parça vitrin tasarımı.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="botportfolyo.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 05 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 05</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-window-stack text-info"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Ürün Vitrini & Karşılaştırma</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Görsel geçiş slider'ı, açılır bilgi panelleri, teknik kıyaslama tablosu ve modal pencere içeren tanıtım sayfası.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="uruntanıtım.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 06 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 06</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-building text-primary"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Kurumsal İşletme Arayüzü</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Hizmet kartları, rezervasyon formu ve kullanıcı değerlendirme bloklarıyla yapılandırılmış ticari tanıtım sitesi.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="yemek.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 07 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 07</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-globe2 text-success"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Bölgesel Tanıtım Çalışması</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Bootstrap bileşenleri kullanılarak hazırlanan, yerel kültür ve üretim süreçlerini aktaran görsel sunum sayfası.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="guller.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 08 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 08</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-phone text-primary"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Saf CSS Duyarlı Düzen</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Harici kütüphane kullanmadan medya sorguları (Media Queries) ile mobil ve masaüstü ekranlara uyarlanan yapı.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="kahvekosesı.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt 09 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="aero-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="aero-badge">Kayıt 09</span>
+                                        <span class="aero-icon-orb"><i class="bi bi-grid-3x3-gap text-success"></i></span>
+                                    </div>
+                                    <h5 class="aero-card-title mb-2">Izgara Tabanlı Responsive Yapı</h5>
+                                    <p class="aero-card-desc mb-0">
+                                        Bootstrap 12 sütunlu grid sistemi ve kırılım noktaları (breakpoints) ile ölçeklenen esnek sayfa mimarisi.
+                                    </p>
+                                </div>
+                                <div class="text-end mt-3 pt-2">
+                                    <a href="btkahve.html" class="aero-btn">Aç <i class="bi bi-arrow-right-short"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+
+                <!-- Alt Bilgi -->
+                <footer class="aero-footer d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <i class="bi bi-droplet-half text-primary me-1"></i>
+                        <strong>9 öğe</strong> &mdash; Web Tasarımı Temelleri
+                    </div>
+                    <div>
+                        Hazırlayan: <strong>Egemen</strong> (2026)
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
