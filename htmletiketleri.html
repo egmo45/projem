@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Temel HTML Yapısı ve Etiket Rehberi</title>
+</head>
+<body>
+
+    <!-- Üst Bilgi Alanı -->
+    <h1>HTML Etiketleri ve Kullanım Rehberi</h1>
+    <p><b>Ders Adı:</b> Web Tasarımı Temelleri</p>
+    <p><b>Öğrenci:</b> Egemen Güralev</p>
+    <p><i>Bu çalışma, web sayfalarının iskeletini oluşturan temel HTML etiketlerini ve işlevlerini özetlemek amacıyla hazırlanmıştır.</i></p>
+    
+    <hr>
+
+    <!-- İçindekiler Bölümü -->
+    <h2>Konu Başlıkları</h2>
+    <ol>
+        <li>Sayfa Yapısı ve Ana Etiketler</li>
+        <li>Başlık Düzeyleri</li>
+        <li>Yazı Düzenleme ve Vurgulama</li>
+        <li>Liste Oluşturma</li>
+        <li>Dış Bağlantı ve Medya Ekleme</li>
+        <li>Tablo Yapısı</li>
+    </ol>
+
+    <hr>
+
+    <!-- 1. Bölüm -->
+    <h2>1. Sayfa Yapısı ve Ana Etiketler</h2>
+    <p>Her web belgesinin çalışabilmesi için belirli bir standart düzene ihtiyacı vardır:</p>
+    <ul>
+        <li><b>&lt;!DOCTYPE html&gt; :</b> Tarayıcıya belgenin güncel HTML5 sürümünde yazıldığını bildirir.</li>
+        <li><b>&lt;html&gt; :</b> Sayfadaki tüm kod bloklarını kapsayan en dış etikettir.</li>
+        <li><b>&lt;head&gt; :</b> Karakter seti, sekme başlığı gibi arka plan ayarlarının tanımlandığı bölümdür.</li>
+        <li><b>&lt;body&gt; :</b> Kullanıcının tarayıcı ekranında gördüğü tüm metin, görsel ve içeriklerin bulunduğu alandır.</li>
+    </ul>
+
+    <!-- 2. Bölüm -->
+    <h2>2. Başlık Düzeyleri (h1 - h6)</h2>
+    <p>İçerik hiyerarşisini belirlemek için büyükten küçüğe doğru altı farklı başlık etiketi kullanılır:</p>
+    <h1>1. Düzey Ana Başlık (h1)</h1>
+    <h2>2. Düzey Alt Başlık (h2)</h2>
+    <h3>3. Düzey Bölüm Başlığı (h3)</h3>
+    <h4>4. Düzey Ara Başlık (h4)</h4>
+    <h5>5. Düzey Küçük Başlık (h5)</h5>
+    <h6>6. Düzey En Küçük Başlık (h6)</h6>
+
+    <!-- 3. Bölüm -->
+    <h2>3. Yazı Düzenleme ve Vurgulama</h2>
+    <p>Metinlere biçim kazandırmak ve okumayı kolaylaştırmak için kullanılan etiketler şunlardır:</p>
+    <p><b>&lt;p&gt; :</b> Düzenli metin blokları (paragraflar) açar.</p>
+    <p><b>&lt;b&gt; / &lt;strong&gt; :</b> Metni <strong>kalınlaştırarak</strong> öne çıkarır.</p>
+    <p><b>&lt;i&gt; / &lt;em&gt; :</b> Metni <em>eğik (italik)</em> biçimde yazar.</p>
+    <p><b>&lt;u&gt; :</b> Kelimelerin <u>altını çizer</u>.</p>
+    <p><b>&lt;s&gt; :</b> Geçersiz ifadelerin <s>üzerini çizer</s>.</p>
+    <p><b>&lt;mark&gt; :</b> Önemli kısımları <mark>fosforlu kalemle işaretlenmiş gibi</mark> vurgular.</p>
+    <p><b>&lt;br&gt; :</b> Paragraf açmadan doğrudan bir alt satıra geçiş yapar.<br>Örnek olarak bu cümle alt satırdan devam etmektedir.</p>
+    <p><b>&lt;hr&gt; :</b> Bölümleri ayırmak için sayfa boyunca yatay bir çizgi çizer.</p>
+
+    <!-- 4. Bölüm -->
+    <h2>4. Liste Oluşturma</h2>
+    
+    <h3>Madde İşaretli (Sırasız) Liste - &lt;ul&gt;</h3>
+    <ul>
+        <li>Front-End Geliştirme</li>
+        <li>Back-End Geliştirme</li>
+        <li>Veritabanı Yönetimi</li>
+    </ul>
+
+    <h3>Numaralı (Sıralı) Liste - &lt;ol&gt;</h3>
+    <ol>
+        <li>Proje taslağının planlanması</li>
+        <li>HTML iskeletinin kodlanması</li>
+        <li>Tarayıcı üzerinden kontrollerin yapılması</li>
+    </ol>
+
+    <!-- 5. Bölüm -->
+    <h2>5. Dış Bağlantı ve Medya Ekleme</h2>
+    <p><b>&lt;a&gt; :</b> Başka bir web sayfasına veya dosya yoluna yönlendirme (link) verir. <br>
+    Örnek: <a href="https://www.wikipedia.org" target="_blank">Vikipedi Ana Sayfasına Git</a></p>
+    
+    <p><b>&lt;img&gt; :</b> Belge içerisine görsel yerleştirmek için kullanılır (kapanış etiketi yoktur):</p>
+    <img src="img/images.jpg" alt="HTML Yapı Şeması" width="250">
+
+    <!-- 6. Bölüm -->
+    <h2>6. Tablo Yapısı</h2>
+    <p>Verileri satır ve sütunlar halinde düzenli göstermek için kullanılan temel etiketler:</p>
+    <ul>
+        <li><b>&lt;table&gt; :</b> Tablo çerçevesini oluşturur.</li>
+        <li><b>&lt;tr&gt; :</b> Tablo içine yeni bir yatay satır açar.</li>
+        <li><b>&lt;th&gt; :</b> Sütunların başlık hücrelerini tanımlar (kalın ve ortalı yazar).</li>
+        <li><b>&lt;td&gt; :</b> Satırların içine veri girilen standart hücreleri oluşturur.</li>
+    </ul>
+
+    <!-- Örnek Uygulama Tablosu -->
+    <table border="1">
+        <tr>
+            <th>Etiket</th>
+            <th>Görevi</th>
+        </tr>
+        <tr>
+            <td>&lt;tr&gt;</td>
+            <td>Satır Oluşturma</td>
+        </tr>
+        <tr>
+            <td>&lt;td&gt;</td>
+            <td>Veri Hücresi</td>
+        </tr>
+    </table>
+
+    <br>
+    <hr>
+    <p><small>Hazırlayan: Egemen Güralev | Web Tasarımı Temelleri Dönem Çalışması</small></p>
+
+</body>
+</html>

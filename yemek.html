@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpen &amp; Rhein Mutfağı - Kahvaltı, Pastane ve Yemek Evi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        section {
+            scroll-margin-top: 72px;
+        }
+        .hero-banner {
+            background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            min-height: 82vh;
+        }
+        .lezzet-img {
+            height: 210px;
+            object-fit: cover;
+        }
+        .nav-back-btn {
+            background-color: #eab308;
+            color: #0f172a !important;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 6px 14px !important;
+            margin-right: 12px;
+        }
+        .nav-back-btn:hover {
+            background-color: #ca8a04;
+        }
+        .card-menu {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-menu:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#alpenNav">
+
+    <nav id="alpenNav" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning fs-4" href="#anasayfa">
+                <i class="bi bi-cup-hot-fill me-1"></i> Alpen &amp; Rhein
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Menüyü Aç">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item my-1 my-lg-0">
+                        <a class="nav-link nav-back-btn" href="projeler.html">
+                            <i class="bi bi-arrow-left"></i> Ödevlere Dön
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="#anasayfa">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menuler">Menü</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#hakkimizda">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#yorumlar">Yorumlar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rezervasyon">Rezervasyon</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="anasayfa" class="hero-banner d-flex align-items-center text-white text-center">
+        <div class="container py-5">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fs-6 mb-3 fw-bold">
+                Alman &amp; İsviçre Usulü Kahvaltı, Pastane ve Yemek Evi
+            </span>
+            <h1 class="display-3 fw-bold mb-3">Sıcak Fırın, Doyurucu Tencere ve Tatlı Durak</h1>
+            <p class="lead mb-4 mx-auto text-light opacity-90" style="max-width: 760px;">
+                Sabahları köy ekmeği ve peynir tabaklarıyla başlayan, öğlen ve akşam ağır ağır pişen et yemekleri ve
+                pastane tatlılarıyla devam eden Kahvaltı mutfağı sofrası.
+            </p>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="#menuler" class="btn btn-warning btn-lg px-4 fw-bold text-dark shadow">
+                    <i class="bi bi-journal-text me-2"></i>Menüyü İncele
+                </a>
+                <a href="#rezervasyon" class="btn btn-outline-light btn-lg px-4">
+                    <i class="bi bi-calendar2-check me-2"></i>Masa Ayırt
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5 bg-white border-bottom">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-3">
+                        <i class="bi bi-sunrise-fill fs-1 text-warning mb-3 d-block"></i>
+                        <h4 class="fw-bold">Germen Kahvaltı &amp; Pastane</h4>
+                        <p class="text-secondary mb-0">
+                            Taze ekmek çeşitleri, olgun peynirler, kahve ve fırından çıkan pastane tatlıları her gün
+                            hazırlanır.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3">
+                        <i class="bi bi-egg-fried fs-1 text-danger mb-3 d-block"></i>
+                        <h4 class="fw-bold">Ağır Ateşte Klasik Yemekler</h4>
+                        <p class="text-secondary mb-0">
+                            Et ve sebzeler geleneksel soslar, baharatlar ve tencere/fırın dengesiyle uzun sürede
+                            pişirilir.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3">
+                        <i class="bi bi-bag-heart-fill fs-1 text-success mb-3 d-block"></i>
+                        <h4 class="fw-bold">Özenli Paket &amp; Masa Servisi</h4>
+                        <p class="text-secondary mb-0">
+                            İster mekânda sıcak tabak olarak ister paket servisle evinize ve ofisinize ulaştırılır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menuler" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-warning fw-bold text-uppercase">Mutfak &amp; Pastane Seçkisi</span>
+                <h2 class="display-5 fw-bold">Öne Çıkan Lezzetlerimiz</h2>
+                <p class="text-secondary">Ana yemekler, çorbalar, kahvaltı tabakları ve tatlı çeşitleri</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Schweinebraten">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Schweinebraten</h5>
+                                <span class="badge bg-dark fs-6">410 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Çıtır kabuklu fırınlanmış et, yoğun et sosu ve geleneksel garnitür eşliğinde servis
+                                edilir.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Sauerbraten">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Sauerbraten</h5>
+                                <span class="badge bg-dark fs-6">430 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Baharat ve sirke aromasıyla marine edilip ağır ağır pişirilen, kadifemsi soslu klasik
+                                Alman rostosu.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Eintopf">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Eintopf</h5>
+                                <span class="badge bg-dark fs-6">275 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Kök sebzeler, bakliyat ve et parçalarının tek tencerede kıvam alana kadar pişirildiği
+                                doyurucu ev yemeği.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Bratwurst">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Bratwurst</h5>
+                                <span class="badge bg-dark fs-6">295 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Izgara veya tavada kızartılmış baharatlı sosis; hardal, patates ve taze ekmekle
+                                sunulur.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Kartoffelsuppe">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Kartoffelsuppe</h5>
+                                <span class="badge bg-dark fs-6">175 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Patates, soğan, kereviz ve otlarla hazırlanan sıcak, kıvamlı ve iç ısıtan geleneksel
+                                çorba.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Apfelstrudel">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Apfelstrudel</h5>
+                                <span class="badge bg-dark fs-6">195 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                İnce hamur katmanları arasında tarçınlı elma ve kuru üzümle fırınlanan klasik pastane
+                                tatlısı.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=700&auto=format&amp;fit=crop"
+                            class="card-img-top lezzet-img" alt="Cheesecake">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title fw-bold mb-0">Cheesecake</h5>
+                                <span class="badge bg-dark fs-6">205 ₺</span>
+                            </div>
+                            <p class="card-text text-secondary">
+                                Bisküvi tabanı üzerinde pürüzsüz peynir kremalı dokusuyla kahve yanına en yakışan
+                                tatlı.
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#rezervasyon" class="btn btn-outline-dark w-100 fw-semibold">Sipariş / Masa
+                                Talebi</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-8">
+                    <div class="card card-menu h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="row g-0 h-100">
+                            <div class="col-sm-5">
+                                <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=700&auto=format&amp;fit=crop"
+                                    class="img-fluid h-100 w-100 object-fit-cover" style="min-height: 210px;"
+                                    alt="Alpen Kahvaltı & Pastane Tabağı">
+                            </div>
+                            <div class="col-sm-7 d-flex flex-column justify-content-between">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="card-title fw-bold mb-0">Alpen Kahvaltı &amp; Pastane Tabağı</h5>
+                                        <span class="badge bg-warning text-dark fs-6">340 ₺</span>
+                                    </div>
+                                    <p class="card-text text-secondary">
+                                        Haşlanmış yumurta, İsviçre ve köy peynirleri, soğuk şarküteri, tereyağı,
+                                        reçel, taze ekmek ve sınırsız filtre kahve ile güne güçlü başlangıç.
+                                    </p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#rezervasyon" class="btn btn-warning text-dark w-100 fw-semibold">Kahvaltı
+                                        Masası Ayırt</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimizda" class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&amp;fit=crop"
+                        class="img-fluid rounded-4 shadow" alt="Alpen &amp; Rhein Mekan İç Görünümü">
+                </div>
+                <div class="col-lg-6">
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2 fw-bold">Konsept &amp; Mutfak</span>
+                    <h2 class="display-6 fw-bold mb-3">Alpen &amp; Rhein Hakkında</h2>
+                    <p class="text-secondary mb-4">
+                        Alpen &amp; Rhein; Alman ve İsviçre mutfak kültürünün samimi esnaf lokantası ve pastane
+                        geleneğini bir araya getiren bir buluşma noktasıdır. Sabah kahvaltısından akşam tencere
+                        yemeklerine, öğleden sonra kahve molasından tatlı keyfine kadar günün her saatine hitap eder.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-award-fill text-warning fs-2 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Geleneksel Reçeteler</h6>
+                                    <small class="text-muted">Özgün sos ve fırın dengesi</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-cup-straw text-dark fs-2 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Kahvaltıdan Tatlıya</h6>
+                                    <small class="text-muted">Tüm güne yayılan menü</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="yorumlar" class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="display-6 fw-bold mb-5">Misafir Yorumları</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div id="yorumCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner bg-white p-5 rounded-4 shadow-sm">
+                            <div class="carousel-item active">
+                                <div class="text-warning mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="fs-5 fst-italic text-secondary">
+                                    "Schweinebraten ve Kartoffelsuppe tam kıvamındaydı, üstüne sıcak Apfelstrudel ile
+                                    kapanış harika oldu."
+                                </p>
+                                <h6 class="fw-bold text-dark mt-3 mb-0">Mert Demir</h6>
+                                <small class="text-muted">Misafir</small>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="text-warning mb-3">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="fs-5 fst-italic text-secondary">
+                                    "Kahvaltı tabağı çok doyurucu; Bratwurst ve Cheesecake seçenekleri de menüye ayrı
+                                    bir çeşitlilik katmış."
+                                </p>
+                                <h6 class="fw-bold text-dark mt-3 mb-0">Deniz Arslan</h6>
+                                <small class="text-muted">Müdavim</small>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#yorumCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                            <span class="visually-hidden">Önceki</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#yorumCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                            <span class="visually-hidden">Sonraki</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rezervasyon" class="py-5 bg-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">Masa Ayırtın veya Sipariş Notu Bırakın</h2>
+                            <p class="text-secondary">
+                                Kahvaltı, akşam yemeği veya pastane tatlı siparişleriniz için formu doldurabilirsiniz.
+                            </p>
+                        </div>
+                        <div id="talepUyari" class="alert alert-success d-none" role="alert">
+                            Talebiniz alındı (örnek ders formu).
+                        </div>
+                        <form id="rezervasyonFormu">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Adınız Soyadınız</label>
+                                    <input type="text" class="form-control" placeholder="Ad Soyad" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Telefon Numaranız</label>
+                                    <input type="tel" class="form-control" placeholder="05XX XXX XX XX" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Kişi Sayısı</label>
+                                    <select class="form-select">
+                                        <option>1 - 2 Kişi</option>
+                                        <option selected>3 - 4 Kişi</option>
+                                        <option>5 - 8 Kişi</option>
+                                        <option>8+ Kişi (Grup)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Tarih &amp; Saat</label>
+                                    <input type="datetime-local" class="form-control" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Özel İstek / Sipariş Notu</label>
+                                    <textarea class="form-control" rows="3"
+                                        placeholder="Örn: Sauerbraten, Bratwurst, Apfelstrudel veya Cheesecake tercihi..."></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-warning btn-lg px-5 fw-bold text-dark shadow">
+                                        <i class="bi bi-send-check me-2"></i>Talebi Gönder
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="text-warning fw-bold mb-3"><i class="bi bi-cup-hot-fill"></i> Alpen &amp; Rhein</h4>
+                    <p>Alman ve İsviçre esintili kahvaltı, pastane ve sıcak yemek menüsüyle hizmet veren konsept
+                        mekân.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3">Çalışma Saatleri</h5>
+                    <p class="mb-1">Kahvaltı &amp; Pastane: 08:30 - 22:30</p>
+                    <p class="mb-0">Sıcak Mutfak: 11:30 - 22:30</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3">İletişim &amp; Konum</h5>
+                    <p class="mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> Merkez Cad. No: 18, Türkiye</p>
+                    <p class="mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i> (0224) 000 00 00</p>
+                    <p class="mb-0"><i class="bi bi-envelope-fill text-warning me-2"></i> iletisim@alpenrhein.com</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center">
+                <small>Egemen Güralev - Web Tasarımı Temelleri Dersi</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("rezervasyonFormu").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("talepUyari").classList.remove("d-none");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

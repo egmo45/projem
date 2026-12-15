@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bozkırın ve Ormanların Stratejisti: Kurt</title>
+    <style>
+        /* Genel Ayarlar */
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Arka planda sabit duran, koyu filtreli kurt görseli */
+            background: linear-gradient(rgba(11, 17, 32, 0.88), rgba(15, 23, 42, 0.94)),
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Kolm%C3%A5rden_wolf.jpg/1280px-Kolm%C3%A5rden_wolf.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1f2937;
+            line-height: 1.75;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Üst Menü (Navbar) - Koyu Lacivert/Siyah & Buz Mavisi */
+        .navbar {
+            background-color: rgba(11, 17, 32, 0.96);
+            border-bottom: 2px solid #0284c7;
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar .logo {
+            color: #f8fafc;
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .logo span {
+            color: #38bdf8;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* Genişletilmiş Ana İçerik Taşıyıcısı */
+        .container {
+            width: 92%;
+            max-width: 1240px;
+            margin: 35px auto;
+            background-color: rgba(248, 250, 252, 0.97);
+            padding: 45px 55px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero (Üst Banner) Alanı */
+        .hero-banner {
+            background: linear-gradient(to right, rgba(11, 17, 32, 0.92), rgba(15, 23, 42, 0.65)),
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Kolm%C3%A5rden_wolf.jpg/1280px-Kolm%C3%A5rden_wolf.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            color: #f8fafc;
+            padding: 55px 45px;
+            border-radius: 10px;
+            border-left: 6px solid #38bdf8;
+            margin-bottom: 35px;
+        }
+
+        .hero-banner h1 {
+            font-size: 36px;
+            margin: 0 0 12px 0;
+            color: #ffffff;
+        }
+
+        .hero-banner .subtitle {
+            font-size: 19px;
+            color: #7dd3fc;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Bölüm Başlıkları */
+        h2 {
+            color: #0f172a;
+            font-size: 25px;
+            margin-top: 45px;
+            border-left: 5px solid #0284c7;
+            padding-left: 15px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            color: #0369a1;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        /* Yana Yayılan 2 Sütunlu İçerik Alanı */
+        .two-column-section {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 35px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #334155;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-caption {
+            font-size: 13px;
+            color: #475569;
+            text-align: center;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Bilgi Kutuları */
+        .highlight-box {
+            background-color: #e0f2fe;
+            border: 1px solid #38bdf8;
+            border-left: 6px solid #0f172a;
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #1e293b;
+        }
+
+        /* Kurt Türleri / Alttürleri Kartları */
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .species-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid #0f172a;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .species-card:hover {
+            transform: translateY(-4px);
+            border-top-color: #0284c7;
+        }
+
+        .species-card h4 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 18px;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* Küçük Ekranlar İçin Uyum */
+        @media (max-width: 900px) {
+            .two-column-section {
+                grid-template-columns: 1fr;
+            }
+            .species-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body id="anasayfa">
+
+    <!-- Üst Gezinme Çubuğu (Navbar) -->
+    <nav class="navbar">
+        <a href="#anasayfa" class="logo">Vahşi Doğa <span>Ansiklopedisi</span></a>
+        <ul class="nav-links">
+            <li><a href="#anasayfa">Ana Sayfa</a></li>
+            <li><a href="#anatomi">Dayanıklılık ve Duyu</a></li>
+            <li><a href="#suru">Sürü Zekâsı</a></li>
+            <li><a href="#turler">Kurt Türleri</a></li>
+            <li><a href="#anasayfa" style="color: #7dd3fc; font-weight: 700;">&uarr; Ana Sayfaya Dön</a></li>
+        </ul>
+    </nav>
+
+    <!-- Geniş Ana İçerik Alanı -->
+    <div class="container">
+        
+        <!-- Görselli Üst Başlık (Hero Banner) -->
+        <div class="hero-banner">
+            <h1>Kuzey Ormanlarının Sessiz Takipçisini Keşfedelim</h1>
+            <p class="subtitle">Dayanıklılık, Koku ve Sürü Koordinasyonunun Temsilcisi: Canis lupus</p>
+        </div>
+
+        <p>Kuzey yarımkürenin karla kaplı bozkırlarında veya sık iğne yapraklı ormanlarında, alçak ve ritmik adımlarla ilerleyen gri bir gölge belirir. Uzun bacakları derin karda enerjiyi verimli kullanacak şekilde dizilir, kürkü soğuk rüzgâra karşı çift katmanlı bir yalıtım sağlar. Tek bir avın peşinde saatlerce, hatta günlerce süren sabırlı bir takip başlar; burada belirleyici olan ani patlama değil, tükenmeyen kondisyon ve ortak hareket etme becerisidir.</p>
+
+        <p>Boz kurt (<em>Canis lupus</em>), köpekgiller (Canidae) ailesinin en geniş yayılım alanına sahip üyesidir. Tarihsel olarak Avrupa, Asya ve Kuzey Amerika’nın büyük bölümünde yaşamıştır. Ortalama ağırlığı bölgeye göre değişmekle birlikte yetişkin bireyler genellikle 30 ila 50 kilogram bandındadır; daha soğuk kuzey bölgelerinde ise vücut kütlesi artar.</p>
+
+        <p>Bu türün başarısı tek bir bireyin fiziksel gücünden ziyade sürü içindeki iş bölümüne, koku alma ve işitme duyularının hassasiyetine dayanır. Şimdi kurdun fiziksel kapasitesini, sürü dinamiklerini ve farklı coğrafyalardaki tür çeşitliliğini inceleyelim.</p>
+
+        <!-- 1. Bölüm: Dayanıklılık ve Duyu -->
+        <h2 id="anatomi">Fiziksel Sınırların Ötesinde: Dayanıklılık ve Duyu Kapasitesi</h2>
+        
+        <div class="two-column-section">
+            <div>
+                <p>Kurtlar kısa mesafede yüksek hızlara çıkabilseler de asıl üstünlükleri uzun mesafe dayanıklılığıdır. Saatte 50-60 km civarı hızlara kısa süreli ulaşabilirler, ancak asıl avantajları düşük ve kararlı bir tempoyla uzun süre yol alabilmeleridir.</p>
+
+                <h3>Kürk Yapısı ve Isı Yalıtımı</h3>
+                <p>Kurdun kürkü iki katmandan oluşur: suyu ve rüzgârı kesen sert dış tüyler ile vücut ısısını hapseden yoğun, yumuşak alt kürk. Mevsim geçişlerinde bu alt tabaka dökülür ve yazlık daha ince bir kürk oluşur.</p>
+                <p>Patilerindeki damar yapısı, kanın soğuk zemine temas eden tabanlara giderken ve dönerken ısı alışverişi yapmasını sağlayarak ısı kaybını sınırlar.</p>
+            </div>
+            <div>
+                <img src="img/6fecc1d0a7aac3d2e1df95ac7fc0eb52.jpg" alt="Boz Kurt" class="feature-image">
+                <div class="image-caption">Çift katmanlı kürk yapısı ve keskin duyular, kurdu zorlu iklimlere uyumlu kılar.</div>
+            </div>
+        </div>
+
+        <h3>Koku ve İşitme Duyusu</h3>
+        <p>Kurtların burun mukozasındaki koku reseptörlerinin sayısı insanlara kıyasla çok daha fazladır. Uygun rüzgâr koşullarında kilometrelerce ötedeki leş veya av kokusunu ayırt edebilirler.</p>
+        <p>İşitme menzilleri de geniştir; açık arazide yaklaşık 10 kilometreye, ormanlık alanda ise birkaç kilometreye kadar uzanan sesleri algılayabilirler. Uluma ise yalnızca bir korku veya ay ifadesi değil; sürü içi konum bildirme, bölge sınırını duyurma ve gruplar arası mesafe kurma işlevi görür.</p>
+
+        <div class="highlight-box">
+            <strong>Kısa Bir Bilgi Notu:</strong> Sürü yapısı çoğu zaman dışarıdan bakıldığında katı bir hiyerarşi gibi görünse de saha gözlemleri çoğu sürünün temelinin, üreme çifti ve onların farklı yaşlardaki yavrularından oluşan bir aile yapısı olduğunu gösterir.
+        </div>
+
+        <!-- 2. Bölüm: Sürü Zekası -->
+        <h2 id="zeka">Bireysel Güçten Fazlası: Sürü Koordinasyonu ve Strateji</h2>
+        <p>Büyük toynaklı avların (örneğin geyik veya bizon gibi sürü hayvanlarının) avlanmasında tek başına hareket etmek yüksek risk taşır. Sürü halindeki kurtlar avı yorma, yönlendirme ve zayıf veya yaşlı bireyleri ayırma üzerine kurulu bir taktik uygular.</p>
+        <p>Avlanma her zaman başarıyla sonuçlanmaz; sürülerin av denemelerinin önemli bir kısmı başarısızlıkla biter. Bu nedenle enerji tasarrufu ve yaralanmadan kaçınmak kurtlar için kritik önemdedir.</p>
+
+        <!-- 3. Bölüm: Kurt Türleri -->
+        <h2 id="turler">Dünyadaki Başlıca Kurt Türleri ve Alttürleri</h2>
+        <p>Köpekgiller içinde farklı habitatlara uyum sağlamış başlıca kurt türleri ve öne çıkan gruplar şunlardır:</p>
+
+        <div class="species-grid">
+            <div class="species-card">
+                <h4>1. Boz Kurt (Canis lupus)</h4>
+                <p>En yaygın türdür. Avrasya ve Kuzey Amerika’da ormanlardan tundralara ve bozkırlara kadar çok geniş bir coğrafyada yaşar; Anadolu, Avrupa ve Kuzey Amerika popülasyonları bu tür altında incelenir.</p>
+            </div>
+
+            <div class="species-card">
+                <h4>2. Kızıl Kurt (Canis rufus)</h4>
+                <p>Kuzey Amerika’nın güneydoğusuna özgü, boz kurttan daha küçük ve kır kurdundan daha iri yapılı nadir bir türdür. Habitat kaybı nedeniyle koruma ve yeniden yerleştirme programlarıyla takip edilmektedir.</p>
+            </div>
+
+            <div class="species-card">
+                <h4>3. Habeş Kurdu (Canis simensis)</h4>
+                <p>Etiyopya’nın yüksek dağlık bölgelerinde yaşayan, kızıl-kahverengi kürkü ve uzun bacaklarıyla öne çıkan nadir bir türdür. Temel besinini dağ kemirgenleri oluşturur ve popülasyonu oldukça sınırlıdır.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Vahşi Doğa Ansiklopedisi | Hazırlayan: Egemen Güralev
+    </div>
+
+</body>
+</html>

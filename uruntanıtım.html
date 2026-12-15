@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PulseTag - Platform Bağımsız Akıllı Takip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section,
+        header {
+            scroll-margin-top: 74px;
+        }
+
+        .top-hero {
+            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), transparent 55%), #0f172a;
+            padding-top: 4.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .gallery-slide {
+            height: 360px;
+        }
+
+        .return-pill {
+            background-color: #f59e0b;
+            color: #0f172a !important;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 6px 12px !important;
+        }
+
+        .return-pill:hover {
+            background-color: #d97706;
+        }
+
+        .spec-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-radar text-warning me-1"></i> Pulse<span class="text-warning">Tag</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto gap-lg-1">
+                    <li class="nav-item my-1 my-lg-0 me-lg-2">
+                        <a class="nav-link return-pill" href="projeler.html">
+                            <i class="bi bi-arrow-left me-1"></i>Ödevlere Dön
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#paketler">Paketler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#karsilastirma">Tablo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Görünüm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ozellikler">Özellikler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sss">SSS</a></li>
+                </ul>
+                <button class="btn btn-warning fw-semibold text-dark" type="button" data-bs-toggle="modal"
+                    data-bs-target="#siparisModal">
+                    <i class="bi bi-cart-plus me-1"></i>Sipariş Oluştur
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="top-hero text-white">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-warning text-dark mb-3">Android &amp; iOS Uyumlu</span>
+                    <h1 class="display-4 fw-bold mb-3">Eşyalarını Tek Telefon Markasına Hapsetme</h1>
+                    <p class="lead text-light opacity-75 mb-4">
+                        PulseTag; anahtar, çanta, cüzdan ve valizlerini Android, iOS ve web üzerinden takip etmeni
+                        sağlayan pratik bir takip etiketidir.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#paketler" class="btn btn-warning btn-lg fw-semibold text-dark px-4">Paketleri Gör</a>
+                        <a href="#karsilastirma" class="btn btn-outline-light btn-lg px-4">Modelleri Kıyasla</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="bg-dark border border-secondary rounded-4 p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="fw-semibold text-warning">Teknik Özet</span>
+                            <i class="bi bi-cpu text-warning fs-5"></i>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span class="text-white-50">Uyumluluk</span>
+                            <span>Android, iOS, Web</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span class="text-white-50">Pil Ömrü</span>
+                            <span>18 Ay (CR2032)</span>
+                        </div>
+                        <div class="d-flex justify-content-between pt-2">
+                            <span class="text-white-50">Dayanıklılık</span>
+                            <span>IP67 Toz &amp; Su</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="paketler" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Paket Seçenekleri</h2>
+                <p class="text-secondary mb-0">İhtiyacına göre tekli veya çoklu set tercih edebilirsin.</p>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold">Tekli Etiket</h3>
+                            <p class="text-secondary small">Anahtarlık veya tek bir çanta için başlangıç seçeneği.</p>
+                            <div class="display-6 fw-bold my-3">649 ₺</div>
+                            <ul class="list-unstyled small mb-4">
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>1x PulseTag cihazı</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Android &amp; iOS desteği</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>85 dB sesli bulma</li>
+                                <li class="text-muted"><i class="bi bi-x me-2"></i>Yedek askı ve kılıf</li>
+                            </ul>
+                            <button type="button" class="btn btn-outline-dark mt-auto w-100" data-bs-toggle="modal"
+                                data-bs-target="#siparisModal">Seç ve Sipariş Ver</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border-warning border-2 shadow">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="h5 fw-bold mb-0">İkili Seyahat Seti</h3>
+                                <span class="badge bg-warning text-dark">Popüler</span>
+                            </div>
+                            <p class="text-secondary small mt-1">Günlük eşyalar ve yolculuk çantaları için.</p>
+                            <div class="display-6 fw-bold my-3">1.149 ₺</div>
+                            <ul class="list-unstyled small mb-4">
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>2x PulseTag cihazı</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Konum paylaşma özelliği</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>2x silikon askı aparatı</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Uzaklaşma uyarısı</li>
+                            </ul>
+                            <button type="button" class="btn btn-warning fw-semibold text-dark mt-auto w-100"
+                                data-bs-toggle="modal" data-bs-target="#siparisModal">Seç ve Sipariş Ver</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold">Dörtlü Tam Paket</h3>
+                            <p class="text-secondary small">Tüm ekipmanını tek seferde etiketlemek isteyenler için.</p>
+                            <div class="display-6 fw-bold my-3">1.999 ₺</div>
+                            <ul class="list-unstyled small mb-4">
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>4x PulseTag cihazı</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>4x metal halka ve askı</li>
+                                <li class="mb-2"><i class="bi bi-check2 text-success me-2"></i>Yedek CR2032 pil paketi</li>
+                                <li><i class="bi bi-check2 text-success me-2"></i>Kayıp modu QR kartı</li>
+                            </ul>
+                            <button type="button" class="btn btn-outline-dark mt-auto w-100" data-bs-toggle="modal"
+                                data-bs-target="#siparisModal">Seç ve Sipariş Ver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="karsilastirma" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Paket Karşılaştırma Tablosu</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-start">Özellik</th>
+                            <th>Tekli Etiket</th>
+                            <th>İkili Set</th>
+                            <th>Dörtlü Paket</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">Android &amp; iOS Uyumluluğu</th>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Konum Paylaşma</th>
+                            <td><i class="bi bi-dash-lg text-muted"></i></td>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Kayıp Modu QR Kartı</th>
+                            <td><i class="bi bi-dash-lg text-muted"></i></td>
+                            <td><i class="bi bi-dash-lg text-muted"></i></td>
+                            <td><i class="bi bi-check-lg text-success fs-5"></i></td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Koruma Sınıfı</th>
+                            <td>IP67</td>
+                            <td>IP67</td>
+                            <td>IP67</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Tahmini Pil Ömrü</th>
+                            <td>18 Ay</td>
+                            <td>18 Ay</td>
+                            <td>18 Ay</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Kullanım Senaryoları</h2>
+            <div id="senaryoCarousel" class="carousel slide rounded-3 overflow-hidden shadow-sm" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#senaryoCarousel" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Senaryo 1"></button>
+                    <button type="button" data-bs-target="#senaryoCarousel" data-bs-slide-to="1"
+                        aria-label="Senaryo 2"></button>
+                    <button type="button" data-bs-target="#senaryoCarousel" data-bs-slide-to="2"
+                        aria-label="Senaryo 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="gallery-slide bg-dark text-white d-flex flex-column justify-content-center align-items-center p-4 text-center">
+                            <i class="bi bi-phone fs-1 text-warning mb-3"></i>
+                            <h3 class="h4 fw-bold">Farklı Telefonlarla Sorunsuz Bağlantı</h3>
+                            <p class="text-white-50 mb-0 col-md-7">Android veya iOS cihaz fark etmeksizin etiketlerini
+                                aynı mantıkla yönetebilirsin.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="gallery-slide bg-secondary text-white d-flex flex-column justify-content-center align-items-center p-4 text-center">
+                            <i class="bi bi-backpack2 fs-1 text-warning mb-3"></i>
+                            <h3 class="h4 fw-bold">Çanta, Anahtar ve Bavul Takibi</h3>
+                            <p class="text-white-50 mb-0 col-md-7">Okul, iş veya seyahat sırasında yanında taşıdığın
+                                eşyaların yerini kontrol altında tut.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="gallery-slide bg-black text-white d-flex flex-column justify-content-center align-items-center p-4 text-center">
+                            <i class="bi bi-battery-charging fs-1 text-warning mb-3"></i>
+                            <h3 class="h4 fw-bold">Uzun Pil Ömrü ve Dayanıklı Kasa</h3>
+                            <p class="text-white-50 mb-0 col-md-7">IP67 koruma ve değiştirilebilir CR2032 pil ile
+                                günlük kullanıma uygun yapı.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#senaryoCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Önceki</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#senaryoCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Sonraki</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="ozellikler" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Temel Özellikler</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <div class="border rounded-3 p-4 h-100">
+                        <div class="spec-icon-box bg-warning bg-opacity-25 text-dark mb-3">
+                            <i class="bi bi-phone-flip"></i>
+                        </div>
+                        <h3 class="h6 fw-bold">Çoklu Platform</h3>
+                        <p class="text-secondary small mb-0">Android ve iOS telefonlarla uyumlu çalışma yapısı.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="border rounded-3 p-4 h-100">
+                        <div class="spec-icon-box bg-warning bg-opacity-25 text-dark mb-3">
+                            <i class="bi bi-volume-up"></i>
+                        </div>
+                        <h3 class="h6 fw-bold">Sesli Konum Bulma</h3>
+                        <p class="text-secondary small mb-0">Yakın mesafede dahili hoparlör üzerinden sesli uyarı.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="border rounded-3 p-4 h-100">
+                        <div class="spec-icon-box bg-warning bg-opacity-25 text-dark mb-3">
+                            <i class="bi bi-battery-full"></i>
+                        </div>
+                        <h3 class="h6 fw-bold">Değiştirilebilir Pil</h3>
+                        <p class="text-secondary small mb-0">18 aya kadar kullanım sunan standart CR2032 pil.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="border rounded-3 p-4 h-100">
+                        <div class="spec-icon-box bg-warning bg-opacity-25 text-dark mb-3">
+                            <i class="bi bi-droplet"></i>
+                        </div>
+                        <h3 class="h6 fw-bold">IP67 Dayanıklılık</h3>
+                        <p class="text-secondary small mb-0">Toz ve su sıçramalarına karşı korumalı dış gövde.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sss" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Sık Sorulan Sorular</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="sssAkordiyon">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#cevap1" aria-expanded="true" aria-controls="cevap1">
+                                    Hem Android hem iOS telefonda kullanılabilir mi?
+                                </button>
+                            </h3>
+                            <div id="cevap1" class="accordion-collapse collapse show" data-bs-parent="#sssAkordiyon">
+                                <div class="accordion-body">
+                                    Evet, PulseTag farklı telefon işletim sistemleriyle uyumlu çalışacak şekilde
+                                    kurguya sahiptir.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#cevap2" aria-expanded="false" aria-controls="cevap2">
+                                    Menzil dışına çıkıldığında ne olur?
+                                </button>
+                            </h3>
+                            <div id="cevap2" class="accordion-collapse collapse" data-bs-parent="#sssAkordiyon">
+                                <div class="accordion-body">
+                                    Doğrudan bağlantı koptuğunda ağ üzerinden son görülen konum bilgisi güncellenir.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#cevap3" aria-expanded="false" aria-controls="cevap3">
+                                    Pil değişimi kolay mı?
+                                </button>
+                            </h3>
+                            <div id="cevap3" class="accordion-collapse collapse" data-bs-parent="#sssAkordiyon">
+                                <div class="accordion-body">
+                                    Evet, arka kapak açılarak CR2032 düğme pil kısa sürede değiştirilebilir.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="siparisModal" tabindex="-1" aria-labelledby="siparisModalBaslik" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 fw-bold" id="siparisModalBaslik">PulseTag Sipariş Formu</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="siparisOnay" class="alert alert-success d-none small" role="alert">
+                        Sipariş taslağı kaydedildi (örnek ders formu).
+                    </div>
+                    <form id="siparisFormu">
+                        <div class="mb-3">
+                            <label for="musteriAd" class="form-label">Ad Soyad</label>
+                            <input type="text" class="form-control" id="musteriAd" placeholder="Ad Soyad" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="musteriMail" class="form-label">E-posta</label>
+                            <input type="email" class="form-control" id="musteriMail" placeholder="ornek@mail.com"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="paketSecimi" class="form-label">Paket</label>
+                            <select class="form-select" id="paketSecimi">
+                                <option>Tekli Etiket (649 ₺)</option>
+                                <option selected>İkili Seyahat Seti (1.149 ₺)</option>
+                                <option>Dörtlü Tam Paket (1.999 ₺)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text">Adet</span>
+                            <input type="number" class="form-control" id="paketAdet" value="1" min="1" max="10">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    <button type="submit" form="siparisFormu" class="btn btn-warning fw-semibold text-dark">Gönder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h3 class="h5 text-white fw-bold"><i class="bi bi-radar text-warning me-1"></i> PulseTag</h3>
+                    <p class="small mb-0">Web Tasarımı Temelleri dersi kapsamında hazırlanmış Bootstrap ürün sayfası.</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 text-white fw-bold">Sayfa İçi</h3>
+                    <ul class="list-unstyled small">
+                        <li><a href="#paketler" class="link-light text-decoration-none">Paketler</a></li>
+                        <li><a href="#karsilastirma" class="link-light text-decoration-none">Karşılaştırma</a></li>
+                        <li><a href="#ozellikler" class="link-light text-decoration-none">Özellikler</a></li>
+                        <li><a href="#sss" class="link-light text-decoration-none">SSS</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h6 text-white fw-bold">Hazırlayan</h3>
+                    <p class="small mb-1"><i class="bi bi-person me-1"></i> Egemen Güralev</p>
+                    <p class="small mb-0"><i class="bi bi-envelope me-1"></i> egemen.guralev@example.com</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">Egemen Güralev - Web Tasarımı Temelleri Dersi</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("siparisFormu").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("siparisOnay").classList.remove("d-none");
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

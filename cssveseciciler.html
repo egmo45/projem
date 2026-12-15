@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Temelleri ve Seçici Yapıları</title>
+    <style>
+        /* Genel Sayfa ve Element Seçicileri */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #2d3748;
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        /* Sayfayı ortalayan ana taşıyıcı */
+        .ana-kapsayici {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ID Seçici Örneği */
+        #sayfa-basligi {
+            color: #1e3a5f;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .ogrenci-bilgi {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        /* İçerik Kartları */
+        .bolum-karti {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Canlı Örnekler İçin Özel Sınıflar */
+        .ozel-metin {
+            color: #0f766e;
+            background-color: #ccfbf1;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        #benzersiz-kutu {
+            background-color: #eff6ff;
+            border: 1px dashed #2563eb;
+            color: #1e3a8a;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        /* Kutu Modeli Görsel Gösterimi */
+        .kutu-modeli-ornek {
+            background-color: #fef3c7;
+            border: 3px solid #d97706;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .alt-bilgi {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ana-kapsayici">
+        <!-- Üst Başlık Alanı -->
+        <h1 id="sayfa-basligi">CSS ve Seçici Yapıları Rehberi</h1>
+        <p class="ogrenci-bilgi"><b>Ders:</b> Web Tasarımı Temelleri &nbsp;|&nbsp; <b>Hazırlayan:</b> Egemen Güralev</p>
+
+        <!-- 1. Bölüm -->
+        <h2>1. CSS Nedir ve Ne İşe Yarar?</h2>
+        <p>CSS (Cascading Style Sheets), HTML ile kurulan sayfa iskeletine görsel kimlik kazandıran stil dilidir. Metin renkleri, yazı fontları, kenar boşlukları, arka plan tonları ve elemanların ekrandaki yerleşimi CSS kurallarıyla yönetilir.</p>
+        
+        <div class="bolum-karti">
+            <strong>Sayfaya CSS Dahil Etme Yolları:</strong>
+            <ol>
+                <li><b>Satır İçi (Inline) Kullanım:</b> İlgili HTML etiketinin içerisine doğrudan <code>style="..."</code> parametresi eklenerek tanımlanır.</li>
+                <li><b>Dahili (Internal) Kullanım:</b> Belgenin <code>&lt;head&gt;</code> bloğu içerisine açılan <code>&lt;style&gt;</code> etiketleri arasına yazılır (bu belgede uygulanan yöntem).</li>
+                <li><b>Harici (External) Kullanım:</b> Kodlar ayrı bir <code>.css</code> uzantılı dosyada tutulur ve <code>&lt;link&gt;</code> etiketi aracılığıyla HTML sayfasına bağlanır.</li>
+            </ol>
+        </div>
+
+        <!-- 2. Bölüm -->
+        <h2>2. Temel CSS Seçicileri</h2>
+        <p>Stil kurallarının sayfadaki hangi HTML öğelerine etki edeceğini belirlemek için kullanılan 3 ana seçici türü bulunur:</p>
+        <ul>
+            <li><b>Etiket (Element) Seçici:</b> Doğrudan HTML etiketinin adı yazılır (örneğin: <code>p</code>, <code>h2</code>, <code>body</code>). Belgedeki o etikete sahip bütün elemanları aynı anda biçimlendirir.</li>
+            <li><b>Sınıf (Class) Seçici:</b> Sınıf isminin başına nokta <code>.</code> işareti koyularak tanımlanır (örneğin: <code>.bolum-karti</code>). Birden fazla elemana ortak bir tasarım şablonu uygulamak istendiğinde tercih edilir.</li>
+            <li><b>Kimlik (ID) Seçici:</b> İsimlendirme önüne kare <code>#</code> işareti getirilerek oluşturulur (örneğin: <code>#sayfa-basligi</code>). Sayfa içerisinde yalnızca tek ve özgün bir elemanı hedeflemek için kullanılır.</li>
+        </ul>
+
+        <!-- 3. Bölüm -->
+        <h2>3. Seçicilerin Uygulamalı Örnekleri</h2>
+        
+        <p><strong>A) Etiket Seçici Uygulaması:</strong><br>
+        Okuduğunuz bu standart paragraf, doğrudan <code>body</code> ve <code>p</code> etiket seçicilerine tanımlanan yazı tipi, satır yüksekliği ve koyu gri renk ayarlarını kullanmaktadır.</p>
+
+        <p><strong>B) Sınıf (Class) Seçici Uygulaması:</strong></p>
+        <p class="ozel-metin">Bu satır <code>class="ozel-metin"</code> sınıfına bağlıdır; CSS tarafında su yeşili arka plan, koyu yeşil yazı rengi ve kalın puntolu olarak ayarlanmıştır.</p>
+
+        <p><strong>C) Kimlik (ID) Seçici Uygulaması:</strong></p>
+        <p id="benzersiz-kutu">Bu alan <code>id="benzersiz-kutu"</code> kimliği ile seçilmiştir ve kesikli mavi çerçeve stiliyle tekil olarak biçimlendirilmiştir.</p>
+
+        <!-- 4. Bölüm -->
+        <h2>4. CSS Kutu Modeli (Box Model)</h2>
+        <p>Tarayıcılar, sayfadaki her bir HTML elemanını iç içe geçmiş dört katmandan oluşan dikdörtgen bir kutu şeklinde işler:</p>
+        <ul>
+            <li><b>Content (İçerik):</b> Yazının, görselin veya medyanın yer aldığı en içteki çekirdek alandır.</li>
+            <li><b>Padding (İç Boşluk):</b> İçerik ile kutunun kendi çerçevesi arasında bırakılan iç nefes alma payıdır.</li>
+            <li><b>Border (Kenarlık):</b> İçeriği ve iç boşluğu dışarıdan çevreleyen sınır çizgisidir.</li>
+            <li><b>Margin (Dış Boşluk):</b> Kutunun çevresindeki komşu elemanlarla arasına koyduğu dış mesafedir.</li>
+        </ul>
+
+        <div class="kutu-modeli-ornek">
+            <strong>Kutu Modeli Önizlemesi:</strong> Bu kutunun turuncu çizgisi <em>Border</em>, yazının çizgiye olan uzaklığı <em>Padding</em>, dışındaki boşluk ise <em>Margin</em> değeridir.
+        </div>
+
+        <!-- Alt Bilgi -->
+        <div class="alt-bilgi">
+            Egemen Güralev &bull; Web Tasarımı Temelleri Dersi Uygulama Çalışması
+        </div>
+    </div>
+
+</body>
+</html>
